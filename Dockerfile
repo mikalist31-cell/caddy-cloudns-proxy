@@ -1,4 +1,3 @@
-cat << 'EOF' > /homelab/core/caddy/Dockerfile
 FROM caddy:builder-alpine AS builder
 
 ARG H=github.com
@@ -16,5 +15,3 @@ FROM caddy:alpine
 COPY --from=builder /usr/bin/caddy /usr/bin/caddy
 
 CMD ["caddy", "docker-proxy"]
-EOF
-
