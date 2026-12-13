@@ -1,11 +1,8 @@
 name: Build and Push Custom Caddy
 on:
-  # Запуск вручную кнопкой на вкладке Actions
   workflow_dispatch:
-  # Автоматическая проверка каждый день в 04:00 UTC
   schedule:
     - cron: '0 4 * * *'
-  # Запуск при изменении Dockerfile
   push:
     branches: [ main ]
     paths: [ 'Dockerfile' ]
@@ -60,7 +57,8 @@ jobs:
         with:
           context: .
           push: true
-          # Кэширование слоев: если caddy:alpine не менялся, пересборка пройдет за секунды
+          provenance: false
+          sbom: false
           cache-from: type=gha
           cache-to: type=gha,mode=max
           labels: |
@@ -74,5 +72,5 @@ jobs:
         with:
           package-name: ${{ github.event.repository.name }}
           package-type: 'container'
-          min-versions-to-keep: 0
+          min-versions-to-keep: 1
           delete-only-untagged-versions: 'true'
